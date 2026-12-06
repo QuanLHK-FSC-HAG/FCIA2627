@@ -5,12 +5,12 @@ hàng tuần FCIA — dạy học đảo ngược tích hợp AI Chatbot trên E
 viên Trường TH, THCS & THPT FPT Hậu Giang, năm học 2026–2027.
 
 - Mở trang là thấy ngay mục **Cần theo dõi** và báo cáo đầy đủ của **tuần liền
-  kề trước đó** (mặc định Tuần 11, 16–20/11/2026, vì Tuần 12 đang mở nhập liệu).
+  kề trước đó** (mặc định Tuần 13, 30/11–04/12/2026, vì Tuần 14 đang mở nhập liệu).
 - Lọc báo cáo theo giáo viên, môn, lớp, campus, mô hình LHĐN/FSAL, cờ cần chú
   ý; tìm kiếm toàn văn; bấm một dòng để xem đầy đủ 24 cột.
-- Dữ liệu: 12 tuần (Tuần 01–12), 248 dòng báo cáo, trích từ các file “Báo cáo
-  FCIA Tuần 01–12” trên Google Drive FCIA 2627 ngày 25/11/2026.
-- Nút “Mở file Tuần 12” dẫn tới file Google Sheets tuần hiện tại để giáo viên
+- Dữ liệu: 13 tuần (Tuần 01–13), 282 dòng báo cáo, trích từ các file “Báo cáo
+  FCIA Tuần 01–13” trên Google Drive FCIA 2627, cập nhật ngày 06/12/2026.
+- Nút “Mở file Tuần 14” dẫn tới file Google Sheets tuần hiện tại để giáo viên
   nhập liệu (quyền nhập liệu qua link chia sẻ).
 
 ## Cấu trúc
