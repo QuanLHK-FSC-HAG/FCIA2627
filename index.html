@@ -43,6 +43,27 @@
         <div id="watchWrap"></div>
       </section>
 
+      <div class="sec-head c-blue">
+        <h2>Báo cáo cá nhân hóa</h2>
+        <span class="hint" id="personalCount"></span>
+      </div>
+      <section class="panel personal" id="personalSection" aria-label="Báo cáo cá nhân hóa theo giáo viên, lớp và học sinh cần lưu ý">
+        <div class="p-toolbar">
+          <div class="p-tabs" id="personalTabs" role="tablist" aria-label="Chọn đối tượng báo cáo cá nhân hóa">
+            <button type="button" role="tab" class="p-tab active" data-tab="gv" aria-selected="true">Giáo viên</button>
+            <button type="button" role="tab" class="p-tab" data-tab="lop" aria-selected="false">Lớp</button>
+            <button type="button" role="tab" class="p-tab" data-tab="hs" aria-selected="false">Học sinh cần lưu ý</button>
+          </div>
+          <div class="p-search">
+            <label for="personalSearch">Tìm kiếm tên</label>
+            <input type="search" id="personalSearch" placeholder="Tìm giáo viên, lớp hoặc học sinh…" />
+          </div>
+        </div>
+        <p class="p-intro">Bấm một thẻ để mở chi tiết xuyên các tuần, tick chọn trường dữ liệu tiện và cần thiết, rồi In / PDF panel đang xem. Với học sinh cần lưu ý, hồ sơ gom ghi chú của giáo viên qua các lớp và các tuần để thầy cô quan tâm, hỗ trợ em kịp lúc.</p>
+        <div class="p-cards" id="personalCards"></div>
+        <div class="p-panel" id="personalPanel"></div>
+      </section>
+
       <section class="kpis" id="kpis" aria-label="Chỉ số tổng quan tuần"></section>
 
       <div class="sec-head c-green">
@@ -141,5 +162,6 @@
     <script src="data/weeks.js"></script>
     <script src="data/logo.js"></script>
     <script src="assets/js/app.js"></script>
+    <script src="assets/js/personal.js"></script>
   </body>
 </html>

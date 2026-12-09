@@ -8,6 +8,12 @@ viên Trường TH, THCS & THPT FPT Hậu Giang, năm học 2026–2027.
   kề trước đó** (mặc định Tuần 13, 30/11–04/12/2026, vì Tuần 14 đang mở nhập liệu).
 - Lọc báo cáo theo giáo viên, môn, lớp, campus, mô hình LHĐN/FSAL, cờ cần chú
   ý; tìm kiếm toàn văn; bấm một dòng để xem đầy đủ 24 cột.
+- Mục **Báo cáo cá nhân hóa** (sau Cần theo dõi): thẻ Giáo viên / Lớp / Học sinh
+  cần lưu ý, bấm mở panel chi tiết xuyên tuần, tick chọn trường dữ liệu, biểu đồ
+  xu hướng và nút In / PDF panel đang xem. Hồ sơ học sinh gom từ ghi chú của giáo
+  viên (cột Tên HS cần lưu ý + Lý do chưa hoàn thành), tên giữ nguyên như đã ghi,
+  chưa tự gộp các cách ghi khác nhau; chạy `node tools/personal-audit.js` để sinh
+  danh sách audit tên cần xác nhận (chuẩn bị nối EduNext sau).
 - Dữ liệu: 13 tuần (Tuần 01–13), 282 dòng báo cáo, trích từ các file “Báo cáo
   FCIA Tuần 01–13” trên Google Drive FCIA 2627, cập nhật ngày 06/12/2026.
 - Nút “Mở file Tuần 14” dẫn tới file Google Sheets tuần hiện tại để giáo viên
@@ -18,15 +24,17 @@ viên Trường TH, THCS & THPT FPT Hậu Giang, năm học 2026–2027.
 ```
 FCIA2627/
 ├── index.html            # Shell: hero (logo FPT + tiêu đề 3 màu), bộ chọn tuần,
-│                         # Cần theo dõi, KPI, bộ lọc, bảng báo cáo, biểu đồ, footer
+│                         # Cần theo dõi, Báo cáo cá nhân hóa, KPI, bộ lọc, bảng, biểu đồ
 ├── assets/
 │   ├── css/style.css     # Toàn bộ CSS
 │   └── js/app.js         # Logic: chọn tuần mặc định, lọc, bảng, biểu đồ, dialog
+│       └── personal.js   # Báo cáo cá nhân hóa: GV/Lớp/HS cần lưu ý, tick trường, In/PDF
 ├── data/
 │   ├── weeks.js          # var WEEKS = [...] — dữ liệu báo cáo (giữ nguyên)
 │   └── logo.js           # window.FPT_LOGO — logo FPT Education dạng base64 (text)
 ├── tools/
-│   └── split.py          # Tách file export 1 file của artifact thành cấu trúc này
+│   ├── split.py          # Tách file export 1 file của artifact thành cấu trúc này
+│   └── personal-audit.js # Sinh danh sách audit tên HS cần lưu ý từ data/weeks.js
 ├── vercel.json           # Site tĩnh, không có bước build
 └── README.md
 ```
