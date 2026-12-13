@@ -190,7 +190,7 @@
             els.tableWrap.innerHTML = '<div class="empty-state"><div class="big">Tuần ' + w.tuan +
               ' đang mở nhập liệu</div><p>File báo cáo tuần này đã có trên Drive và đang chờ giáo viên nhập số liệu ' +
               '(thứ 2 ' + (w.tu || "") + ' – thứ 6 ' + (w.den || "") + '). Khi có dữ liệu, tuần này sẽ hiện đầy đủ như các tuần trước.</p>' +
-              '<a class="btn primary" href="https://docs.google.com/spreadsheets/d/1wJ7US2cCeDynlLQ4IvzACmu_pIM1Wet8/edit" target="_blank" rel="noopener">Tuần nhập báo cáo hiện tại: Tuần 14 từ 07/12/2026 đến 11/12/2026</a></div>';
+              '<a class="btn primary" href="https://docs.google.com/spreadsheets/d/1AQvDs0ACAYb5lzMWSvlLOFMK_JXrDjlG/edit" target="_blank" rel="noopener">Tuần nhập báo cáo hiện tại: Tuần 15 từ 14/12/2026 đến 18/12/2026</a></div>';
             return;
           }
           if (rows.length === 0) {

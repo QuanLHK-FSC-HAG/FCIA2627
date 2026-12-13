@@ -671,13 +671,58 @@
     });
     var btnPrint = $("personalPrint");
     if (btnPrint) btnPrint.addEventListener("click", function () {
-      document.body.classList.add("printing-personal");
-      window.print();
+      // Trong không gian Muse, hộp thoại in của trình duyệt bị khóa, nên nút
+      // In / PDF tải về một file HTML chỉ chứa panel đang xem (đã bỏ hàng tick
+      // chọn trường); mở file đó trong trình duyệt là in / lưu PDF được ngay.
+      // Trên site thật, nút này mở hộp thoại in trực tiếp với cùng nội dung.
+      var PRINT_CSS = ":root{--blue:#0a5cad;--orange:#e85d10;--green:#178a5b;--line:#d8e2e8;--surface:#ffffff;--ink:#15242f;--ink-soft:#47606f}" +
+        "body{font-family:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;color:#15242f;font-size:13px;line-height:1.5;margin:24px}" +
+        "h3{font-size:18px;margin:0 0 2px}.cell-sub{color:#47606f;font-size:12px}" +
+        ".p-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}" +
+        ".kpi{border:1px solid #d8e2e8;border-radius:10px;padding:10px 12px}" +
+        ".k-label{font-size:11px;font-weight:600;color:#47606f;text-transform:uppercase;letter-spacing:.05em}" +
+        ".k-value{font-size:21px;font-weight:800;margin-top:2px}.k-sub{font-size:12px;color:#47606f}" +
+        ".p-chart{border:1px solid #d8e2e8;border-radius:10px;padding:10px 12px 4px;margin-bottom:12px}" +
+        ".chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#47606f;margin-bottom:6px}" +
+        ".chart-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}" +
+        ".chart-legend .lg-line{width:16px;height:3px;background:#e85d10;vertical-align:3px}" +
+        "table{width:100%;border-collapse:collapse;font-size:12px}" +
+        "th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#47606f;padding:7px 8px;border-bottom:1px solid #d8e2e8;background:#eef3f6}" +
+        "td{padding:7px 8px;border-bottom:1px solid #d8e2e8;vertical-align:top;white-space:pre-wrap;word-break:break-word}" +
+        ".pct-bar{height:6px;border-radius:3px;background:#eef3f6;margin-top:4px;overflow:hidden;min-width:64px}" +
+        ".pct-bar>i{display:block;height:100%;background:#178a5b;border-radius:3px}" +
+        ".pct-bar>i.mid{background:#9a6a00}.pct-bar>i.low{background:#e85d10}" +
+        ".model-tag{font-weight:700;font-size:11px;padding:2px 7px;border-radius:6px;background:#e2f4ec;color:#178a5b;white-space:nowrap}" +
+        ".model-tag.lhdn{background:#e3eefb;color:#0a5cad}" +
+        ".p-signal{background:#e2f4ec;border-left:4px solid #178a5b;padding:9px 12px;border-radius:8px}" +
+        ".p-note{color:#47606f;font-size:12px}" +
+        ".dl-hint{color:#47606f;font-size:12px;border:1px dashed #d8e2e8;border-radius:8px;padding:8px 12px}" +
+        "@media print{.dl-hint{display:none}body{margin:0}@page{margin:14mm}}";
+      function slugify(s) {
+        return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "")
+          .replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      }
+      var clone = els.panel.cloneNode(true);
+      var ticks = clone.querySelector(".p-ticks");
+      if (ticks) ticks.parentNode.removeChild(ticks);
+      var docHtml = "<!doctype html><html lang=\"vi\"><head><meta charset=\"utf-8\">" +
+        "<title>Báo cáo cá nhân hóa FCIA — " + esc(key) + "</title><style>" + PRINT_CSS +
+        "</style></head><body>" +
+        '<p class="dl-hint">Bản in của panel đang xem trong Báo cáo cá nhân hóa FCIA. ' +
+        "Mở file này trong trình duyệt rồi chọn In hoặc Lưu thành PDF (Ctrl+P) để kẹp hồ sơ.</p>" +
+        clone.innerHTML + "</body></html>";
+      var blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "bao-cao-ca-nhan-hoa-" + slugify(key) + ".html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
     });
   }
-  window.addEventListener("afterprint", function () {
-    document.body.classList.remove("printing-personal");
-  });
 
   var tabBtns = els.tabs.querySelectorAll("[data-tab]");
   for (var i = 0; i < tabBtns.length; i++) {

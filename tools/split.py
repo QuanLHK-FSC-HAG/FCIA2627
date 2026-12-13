@@ -6,6 +6,7 @@ Cấu trúc đích:
     index.html            # shell: hero, bộ chọn tuần, Cần theo dõi, KPI, bảng, biểu đồ
     assets/css/style.css  # toàn bộ CSS từ khối <style>
     assets/js/app.js      # logic app (IIFE), gắn logo từ window.FPT_LOGO
+    assets/js/personal.js # Báo cáo cá nhân hóa (Giáo viên/Lớp/Học sinh cần lưu ý)
     data/weeks.js         # var WEEKS = [...] (giữ nguyên dữ liệu)
     data/logo.js          # window.FPT_LOGO = "data:image/png;base64,..."
     vercel.json           # site tĩnh, không bước build
@@ -41,16 +42,19 @@ def split(export_path: Path, out_dir: Path) -> dict:
         raise SystemExit("Không tìm thấy khối <style> trong file export")
     css = m.group(1).strip() + "\n"
 
-    # 2. Hai khối script: [0] var WEEKS, [1] logic app
+    # 2. Ba khối script: [0] var WEEKS, [1] logic app, [2] Báo cáo cá nhân hóa
     scripts = re.findall(r"<script>(.*?)</script>", s, flags=re.S)
-    if len(scripts) != 2:
-        raise SystemExit(f"Cần đúng 2 khối <script>, tìm thấy {len(scripts)}")
+    if len(scripts) != 3:
+        raise SystemExit(f"Cần đúng 3 khối <script>, tìm thấy {len(scripts)}")
     weeks_js = scripts[0].strip() + "\n"
     if not weeks_js.startswith("var WEEKS"):
         raise SystemExit("Script 0 không phải var WEEKS")
     app_js = scripts[1].strip() + "\n"
     if '"use strict"' not in app_js:
         raise SystemExit("Script 1 không phải logic app (thiếu 'use strict')")
+    personal_js = scripts[2].strip() + "\n"
+    if "Báo cáo cá nhân hóa" not in personal_js or "buildStudents" not in personal_js:
+        raise SystemExit("Script 2 không phải Báo cáo cá nhân hóa (thiếu buildStudents)")
 
     # Gắn logo: chèn hook ngay sau "use strict";
     app_js = app_js.replace('"use strict";', '"use strict";' + LOGO_HOOK, 1)
@@ -70,8 +74,10 @@ def split(export_path: Path, out_dir: Path) -> dict:
         + '\n    <link rel="stylesheet" href="assets/css/style.css" />\n  </head>'
     )
 
-    # 5. Body: bỏ src base64 của logo, thay 2 khối script bằng 3 thẻ <script src>
-    body = s[s.find("<body"):s.find("</body>")]
+    # 5. Body: bỏ src base64 của logo, thay 3 khối script bằng 4 thẻ <script src>
+    # rfind: mã In/PDF trong script cá nhân hóa chứa chuỗi "</body>" nên
+    # phải lấy thẻ đóng thật ở cuối file, không lấy lần xuất hiện đầu tiên.
+    body = s[s.find("<body"):s.rfind("</body>")]
     body = re.sub(
         r'<img class="brand-logo" src="data:image/png;base64,[A-Za-z0-9+/=]+"',
         '<img class="brand-logo"',
@@ -84,6 +90,7 @@ def split(export_path: Path, out_dir: Path) -> dict:
         + "\n\n    <script src=\"data/weeks.js\"></script>\n"
         + '    <script src="data/logo.js"></script>\n'
         + '    <script src="assets/js/app.js"></script>\n'
+        + '    <script src="assets/js/personal.js"></script>\n'
         + "  </body>"
     )
 
@@ -93,6 +100,7 @@ def split(export_path: Path, out_dir: Path) -> dict:
         "index.html": index_html,
         "assets/css/style.css": css,
         "assets/js/app.js": app_js,
+        "assets/js/personal.js": personal_js,
         "data/weeks.js": weeks_js,
         "data/logo.js": logo_js,
     }
