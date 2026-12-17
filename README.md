@@ -5,7 +5,8 @@ hàng tuần FCIA — dạy học đảo ngược tích hợp AI Chatbot trên E
 viên Trường TH, THCS & THPT FPT Hậu Giang, năm học 2026–2027.
 
 - Mở trang là thấy ngay mục **Cần theo dõi** và báo cáo đầy đủ của **tuần liền
-  kề trước đó** (mặc định Tuần 13, 30/11–04/12/2026, vì Tuần 14 đang mở nhập liệu).
+  kề trước đó** (mặc định Tuần 14, 07–11/12/2026, tuần dữ liệu mới nhất; đợt
+  cuối HK1 đang mở nhập liệu gộp Tuần 15–17).
 - Lọc báo cáo theo giáo viên, môn, lớp, campus, mô hình LHĐN/FSAL, cờ cần chú
   ý; tìm kiếm toàn văn; bấm một dòng để xem đầy đủ 24 cột.
 - Mục **Báo cáo cá nhân hóa** (sau Cần theo dõi): thẻ Giáo viên / Lớp / Học sinh
@@ -14,10 +15,13 @@ viên Trường TH, THCS & THPT FPT Hậu Giang, năm học 2026–2027.
   viên (cột Tên HS cần lưu ý + Lý do chưa hoàn thành), tên giữ nguyên như đã ghi,
   chưa tự gộp các cách ghi khác nhau; chạy `node tools/personal-audit.js` để sinh
   danh sách audit tên cần xác nhận (chuẩn bị nối EduNext sau).
-- Dữ liệu: 13 tuần (Tuần 01–13), 282 dòng báo cáo, trích từ các file “Báo cáo
-  FCIA Tuần 01–13” trên Google Drive FCIA 2627, cập nhật ngày 06/12/2026.
-- Nút “Mở file Tuần 14” dẫn tới file Google Sheets tuần hiện tại để giáo viên
-  nhập liệu (quyền nhập liệu qua link chia sẻ).
+- Dữ liệu: 14 tuần (Tuần 01–14), 302 dòng báo cáo, trích từ các file “Báo cáo
+  FCIA Tuần 01–14” trên Google Drive FCIA 2627.
+- Đợt cuối HK1 gộp **Tuần 15–17 (14–31/12/2026)** vào một file báo cáo chung do
+  đang chuẩn bị và kiểm tra cuối HK1. Nút “Tuần nhập báo cáo hiện tại: Tuần
+  15–17 gộp cuối HK1 từ 14/12/2026 đến 31/12/2026” dẫn tới file Google Sheets
+  đang nhập liệu (quyền nhập liệu qua link chia sẻ); đóng link, tổng hợp và gửi
+  mail một lần vào 10h sáng Chủ nhật 10/01/2027.
 
 ## Cấu trúc
 

@@ -242,11 +242,11 @@
         .mobile-bar {
           display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
           background: var(--surface); border-top: 1px solid var(--line);
-          padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+          padding: 10px 14px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
           box-shadow: 0 -4px 16px rgba(21, 36, 47, .12);
         }
-        .mobile-bar .btn { width: 100%; justify-content: center; min-height: 46px; font-size: 15px; }
-        body { padding-bottom: 74px; }
+        .mobile-bar .btn { width: 100%; justify-content: center; min-height: 46px; font-size: 15px; text-align: center; }
+        body { padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
       }
       .watch-list li { padding: 10px 16px; border-bottom: 1px solid var(--line); cursor: pointer; }
       .watch-list li:last-child { border-bottom: none; }
